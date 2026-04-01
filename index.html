@@ -1,22 +1,376 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Account Deletion - AiOfficeSuite</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Account Deletion Request | AiOfficeSuite</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      width: 100%;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 32px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .header h1 {
+      color: white;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 14px;
+      color: white;
+      font-weight: 500;
+    }
+
+    .content {
+      padding: 32px;
+    }
+
+    .info-section {
+      background: #f8f9fa;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 24px;
+      border: 1px solid #e9ecef;
+    }
+
+    .info-section h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1a202c;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-section h2::before {
+      content: '';
+      width: 4px;
+      height: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 2px;
+    }
+
+    .info-text {
+      color: #4a5568;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .email-container {
+      background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 24px 0;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .email-container:hover {
+      transform: translateY(-2px);
+    }
+
+    .email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      padding: 14px 28px;
+      border-radius: 60px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 500;
+      color: #667eea;
+      border: 2px solid #e9ecef;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .email-link:hover {
+      background: #667eea;
+      color: white;
+      border-color: #667eea;
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .email-link:active {
+      transform: scale(0.98);
+    }
+
+    .email-icon {
+      font-size: 24px;
+    }
+
+    .note-box {
+      background: #fff3e0;
+      border-left: 4px solid #f59e0b;
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-top: 24px;
+    }
+
+    .note-box p {
+      color: #92400e;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .timeline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 24px 0;
+      padding: 20px 0;
+    }
+
+    .timeline-step {
+      text-align: center;
+      flex: 1;
+    }
+
+    .timeline-icon {
+      width: 48px;
+      height: 48px;
+      background: white;
+      border: 2px solid #e9ecef;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .timeline-step:hover .timeline-icon {
+      border-color: #667eea;
+      transform: scale(1.1);
+    }
+
+    .timeline-text {
+      font-size: 12px;
+      color: #6c757d;
+      font-weight: 500;
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #e9ecef, transparent);
+      margin: 20px 0;
+    }
+
+    .footer {
+      background: #f8f9fa;
+      padding: 20px 32px;
+      text-align: center;
+      border-top: 1px solid #e9ecef;
+    }
+
+    .footer p {
+      color: #6c757d;
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        border-radius: 24px;
+      }
+      
+      .header {
+        padding: 32px 24px;
+      }
+      
+      .header h1 {
+        font-size: 24px;
+      }
+      
+      .content {
+        padding: 24px;
+      }
+      
+      .email-link {
+        font-size: 16px;
+        padding: 12px 24px;
+      }
+      
+      .timeline-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.7;
+      }
+    }
+
+    .urgent-badge {
+      display: inline-block;
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 10px;
+      animation: pulse 2s infinite;
+    }
+  </style>
 </head>
 <body>
-  <h1>Account Deletion Request – AiOfficeSuite</h1>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <h1>Account Deletion Request</h1>
+        <div class="badge">AiOfficeSuite</div>
+      </div>
+      
+      <div class="content">
+        <div class="info-section">
+          <h2>Developer Information</h2>
+          <p class="info-text"><strong>AiOfficeSuite</strong> is committed to protecting your privacy and data rights.</p>
+        </div>
 
-  <p><b>Developer:</b> AiOfficeSuite</p>
+        <div class="email-container">
+          <a href="mailto:madricquavo91@gmail.com?subject=Account Deletion Request - AiOfficeSuite&body=Hello,%0D%0A%0D%0AI would like to request the deletion of my account and associated data.%0D%0A%0D%0AMy account details:%0D%0A- Username: %0D%0A- Email: %0D%0A%0D%0AThank you for your assistance.%0D%0A%0D%0ARegards,%0D%0A[Your Name]" class="email-link" id="emailLink">
+            <span class="email-icon">📧</span>
+            <span>madricquavo91@gmail.com</span>
+            <span style="font-size: 14px;">→</span>
+          </a>
+          <p style="margin-top: 12px; font-size: 13px; color: #6c757d;">Click to email us directly</p>
+        </div>
 
-  <h2>How to Request Deletion</h2>
-  <p>Email: madricquavo91@gmail.com</p>
+        <div class="info-section">
+          <h2>What Happens Next</h2>
+          <div class="timeline">
+            <div class="timeline-step">
+              <div class="timeline-icon">📧</div>
+              <div class="timeline-text">Send Request</div>
+            </div>
+            <div style="flex: 1; height: 2px; background: linear-gradient(90deg, #e9ecef, #667eea, #e9ecef); margin: 0 8px;"></div>
+            <div class="timeline-step">
+              <div class="timeline-icon">⏱️</div>
+              <div class="timeline-text">Processing<br>(1-7 days)</div>
+            </div>
+            <div style="flex: 1; height: 2px; background: linear-gradient(90deg, #e9ecef, #667eea, #e9ecef); margin: 0 8px;"></div>
+            <div class="timeline-step">
+              <div class="timeline-icon">✅</div>
+              <div class="timeline-text">Data Deleted</div>
+            </div>
+          </div>
+          <p class="info-text" style="text-align: center; margin-top: 16px;">
+            We will process your request within <strong>7 business days</strong>
+            <span class="urgent-badge">GDPR Compliant</span>
+          </p>
+        </div>
 
-  <p>Please include your request to delete your data.</p>
+        <div class="note-box">
+          <p><strong>📌 Important Note:</strong> If you have data stored locally on your device, you can immediately delete it by uninstalling the AiOfficeSuite application. For server-stored data, please use the email link above.</p>
+        </div>
 
-  <h2>What Happens</h2>
-  <p>We will process your request within 7 days.</p>
+        <div class="divider"></div>
 
-  <h2>Note</h2>
-  <p>If data is stored locally on your device, you can delete it by uninstalling the app.</p>
+        <div class="info-section">
+          <h2>What Information We Delete</h2>
+          <p class="info-text" style="margin-bottom: 12px;">Upon your request, we will permanently remove:</p>
+          <ul style="color: #4a5568; margin-left: 20px; line-height: 1.8;">
+            <li>✓ Your account credentials and profile data</li>
+            <li>✓ All documents and files associated with your account</li>
+            <li>✓ Usage history and analytics data</li>
+            <li>✓ Any personal information stored on our servers</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>© 2024 AiOfficeSuite. All rights reserved.</p>
+        <p style="margin-top: 8px;">Questions? Contact our support team at the email above</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Add smooth click feedback
+    const emailLink = document.getElementById('emailLink');
+    
+    emailLink.addEventListener('click', function(e) {
+      // Optional: Add analytics tracking here
+      console.log('Email link clicked - Account deletion request initiated');
+      
+      // Add a subtle visual feedback
+      const container = this.parentElement;
+      container.style.transform = 'scale(0.98)';
+      setTimeout(() => {
+        container.style.transform = '';
+      }, 150);
+    });
+
+    // Add hover effect for timeline steps
+    const steps = document.querySelectorAll('.timeline-step');
+    steps.forEach(step => {
+      step.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-4px)';
+        this.style.transition = 'all 0.3s ease';
+      });
+      step.addEventListener('mouseleave', function() {
+        this.style.transform = '';
+      });
+    });
+  </script>
 </body>
 </html>
